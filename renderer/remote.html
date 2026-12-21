@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>TV Box remote</title>
+    <link rel="stylesheet" href="remote.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1 id="title">TV Box</h1>
+        <p id="status">Enter the PIN shown on the TV</p>
+      </header>
+
+      <form id="lock" class="card">
+        <label>PIN <input id="pin" inputmode="numeric" maxlength="4" autocomplete="off" /></label>
+        <button type="submit">Connect</button>
+      </form>
+
+      <section id="pad" class="hidden">
+        <form id="go" class="card url-card">
+          <input id="url" placeholder="Search or type a website" />
+          <button type="submit">Open on TV</button>
+        </form>
+
+        <div class="dpad">
+          <button data-cmd="up" class="n">▲</button>
+          <button data-cmd="left" class="w">◀</button>
+          <button data-cmd="ok" class="ok">OK</button>
+          <button data-cmd="right" class="e">▶</button>
+          <button data-cmd="down" class="s">▼</button>
+        </div>
+
+        <div class="row">
+          <button data-cmd="back">Back</button>
+          <button data-cmd="home">Home</button>
+          <button data-cmd="reload">Reload</button>
+        </div>
+
+        <div class="card">
+          <p class="label">Touchpad — drag to move the cursor, tap to click</p>
+          <div id="padSurface" class="touch"></div>
+          <div class="row tight">
+            <button type="button" id="scrollUp">Scroll up</button>
+            <button type="button" id="scrollDown">Scroll down</button>
+          </div>
+        </div>
+
+        <form id="typeForm" class="card">
+          <input id="typeText" placeholder="Type text into the page" />
+          <div class="row tight">
+            <button type="submit">Send text</button>
+            <button type="button" data-cmd="delete">Delete</button>
+            <button type="button" data-cmd="tab">Next field</button>
+          </div>
+        </form>
+
+        <div class="apps" id="apps"></div>
+      </section>
+    </main>
+    <script src="remote.js"></script>
+  </body>
+</html>

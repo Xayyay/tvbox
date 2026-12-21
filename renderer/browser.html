@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Browser</title>
+    <link rel="stylesheet" href="browser.css" />
+  </head>
+  <body>
+    <header class="chrome">
+      <p class="hint">Controlled from your phone · Home button returns to the TV menu</p>
+      <p class="url" id="urlLabel">https://www.google.com</p>
+    </header>
+    <webview id="view" src="https://www.google.com" allowpopups></webview>
+    <div id="cursor" class="cursor" aria-hidden="true"></div>
+    <script src="browser.js"></script>
+  </body>
+</html>

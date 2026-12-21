@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TV Box</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="home" id="homeView">
+      <header class="top">
+        <div>
+          <p class="eyebrow" id="deviceName">TV Box</p>
+          <h1>What do you want to watch?</h1>
+        </div>
+        <div class="top-right">
+          <div class="chip" id="airplayChip">AirPlay off</div>
+          <time id="clock">00:00</time>
+        </div>
+      </header>
+
+      <section class="row" aria-label="Apps">
+        <div class="tiles" id="tiles"></div>
+      </section>
+
+      <section class="pair">
+        <div class="pair-copy">
+          <h2>Phone remote</h2>
+          <p>
+            On the same Wi‑Fi, open the address below and enter PIN
+            <strong id="pin">0000</strong>. Open <strong>Settings</strong> to
+            remap keyboard keys for this TV box.
+          </p>
+          <p class="url" id="remoteUrl">Starting remote…</p>
+        </div>
+        <img id="qr" alt="QR code for the phone remote" />
+      </section>
+    </div>
+
+    <div class="settings hidden" id="airplayView">
+      <header class="top">
+        <div>
+          <p class="eyebrow">AirPlay</p>
+          <h1 id="airplayTitle">Waiting for iPhone</h1>
+        </div>
+        <p class="hint" id="airplayStatus">Starting receiver…</p>
+      </header>
+      <div class="airplay-card">
+        <p>On your iPhone or iPad, open Control Center → Screen Mirroring, then choose <strong id="airplayName">TV Box</strong>.</p>
+        <p class="pin-line" id="airplayPin"></p>
+        <p class="hint" id="airplayHint"></p>
+      </div>
+      <div class="settings-actions">
+        <button type="button" class="map-row" id="toggleAirplay">Turn AirPlay off</button>
+        <button type="button" class="map-row" id="closeAirplay">Back to home</button>
+      </div>
+    </div>
+
+    <div class="settings hidden" id="moonlightView">
+      <header class="top">
+        <div>
+          <p class="eyebrow">Moonlight</p>
+          <h1>Game streaming</h1>
+        </div>
+      </header>
+      <div class="airplay-card">
+        <p id="moonlightMsg">Moonlight streams games from a PC running Sunshine or NVIDIA GameStream.</p>
+        <p class="hint" id="moonlightHint"></p>
+      </div>
+      <div class="settings-actions">
+        <button type="button" class="map-row" id="launchMoonlight">Open Moonlight</button>
+        <button type="button" class="map-row" id="closeMoonlight">Back to home</button>
+      </div>
+    </div>
+
+    <div class="settings hidden" id="settingsView">
+      <header class="top">
+        <div>
+          <p class="eyebrow">Settings</p>
+          <h1>TV Box settings</h1>
+        </div>
+        <p class="hint" id="settingsHint">Arrows to move · OK to change · Back to return</p>
+      </header>
+      <div class="keymap" id="keymap"></div>
+      <div class="settings-actions">
+        <button type="button" class="map-row" id="resetKeys">Reset keys to defaults</button>
+        <button type="button" class="map-row" id="closeSettings">Back to home</button>
+      </div>
+    </div>
+
+    <div class="modal hidden" id="modal" role="dialog" aria-labelledby="modalTitle">
+      <div class="sheet">
+        <h2 id="modalTitle">Add a site</h2>
+        <label>Name <input id="appName" placeholder="Netflix" /></label>
+        <label>Address <input id="appUrl" placeholder="https://www.netflix.com" /></label>
+        <div class="sheet-actions">
+          <button type="button" id="cancelAdd">Cancel</button>
+          <button type="button" class="primary" id="saveAdd">Save</button>
+        </div>
+        <p class="hint">Type with a keyboard, or send text from your phone after focusing a field.</p>
+      </div>
+    </div>
+
+    <div class="modal hidden" id="captureModal" role="dialog">
+      <div class="sheet">
+        <h2 id="captureTitle">Press a key</h2>
+        <p class="hint">The next key you press will be bound to this action. Esc cancels.</p>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

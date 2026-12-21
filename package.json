@@ -1,0 +1,31 @@
+{
+  "name": "tvbox",
+  "version": "1.0.0",
+  "description": "Turn a Windows or Linux PC into a TV box with a home screen, remote, and AirPlay.",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "dist:win": "electron-builder --win nsis portable --x64",
+    "dist:linux": "electron-builder --linux AppImage --x64"
+  },
+  "keywords": [
+    "tv",
+    "kodi",
+    "airplay",
+    "launcher"
+  ],
+  "author": "Thoungxay",
+  "license": "MIT",
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "electron": "^39.8.10",
+    "electron-builder": "^26.18.0"
+  },
+  "allowScripts": {
+    "electron@39.8.10": true
+  }
+}

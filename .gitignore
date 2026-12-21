@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+user-data/
+vendor/UxPlay-src/
+vendor/uxplay/
+dist/

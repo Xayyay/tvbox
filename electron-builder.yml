@@ -1,0 +1,40 @@
+appId: com.thoungxay.tvbox
+productName: TV Box
+copyright: Copyright © Thoungxay
+directories:
+  output: dist
+  buildResources: build
+files:
+  - electron/**/*
+  - renderer/**/*
+  - package.json
+  - "!vendor/**"
+  - "!dist/**"
+asar: true
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  artifactName: TVBox-${version}-${arch}.${ext}
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: TV Box
+  runAfterFinish: true
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  deleteAppDataOnUninstall: false
+portable:
+  artifactName: TVBox-Portable-${version}.${ext}
+linux:
+  icon: build/icon.png
+  target:
+    - AppImage
+  category: AudioVideo
